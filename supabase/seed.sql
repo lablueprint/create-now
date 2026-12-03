@@ -39,6 +39,6 @@ insert into public.profiles (id, username, birth_date, state, track, role) value
 
   -- Activities
   insert into public.activities (user_id, day, kind) values
-  ('11111111-1111-1111-1111-111111111111', '2024-06-01', 'sketching'),
-  ('11111111-1111-1111-1111-111111111111', '2024-06-02', 'painting'),
-  ('22222222-2222-2222-2222-222222222222', '2024-06-01', 'sculpting');
+  ('11111111-1111-1111-1111-111111111111', '2024-06-01', 'upload'),
+  ('11111111-1111-1111-1111-111111111111', '2024-06-02', 'daily_prompt'),
+  ('22222222-2222-2222-2222-222222222222', '2024-06-01', 'upload');
