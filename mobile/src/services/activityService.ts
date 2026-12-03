@@ -9,7 +9,7 @@ export const activityService = {
     
     const { session } = sessionResponse.data
     const { data, error } = await supabase
-      .from<Activity>('activities')
+      .from<'activities', Activity>('activities')
       .select('*')
       .eq('user_id', session.user.id)
 
