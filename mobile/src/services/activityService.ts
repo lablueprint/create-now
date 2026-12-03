@@ -3,13 +3,13 @@ import type { Activity } from '@/types'
 
 export const activityService = {
   async getMyActivity(): Promise<Activity[]> {
-    const {
-      data: { session },
-    } = await supabase.auth.getSession()
-    if (!session) throw new Error('Not signed in')
 
+    const sessionResponse = await supabase.auth.getSession()
+    if (!sessionResponse.data?.session) throw new Error('Not signed in')
+    
+    const { session } = sessionResponse.data
     const { data, error } = await supabase
-      .from('activities')
+      .from<Activity>('activities')
       .select('*')
       .eq('user_id', session.user.id)
 
