@@ -1,8 +1,9 @@
 create table public.activities (
-    user_id uuid primary key references profiles.id on delete cascade,
+    user_id uuid not null references public.profiles (id) on delete cascade,
     day date not null check (day > '1900-01-01' and day <= public.app_today()),
-    kind enum not null,
+    kind public.activity_kind not null,
     created_at timestamptz not null default now(),
+    primary key (user_id, day)
 );
 
 -- Grants
