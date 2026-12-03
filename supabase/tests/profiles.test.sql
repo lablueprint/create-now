@@ -3,7 +3,7 @@
 begin;
 create extension if not exists pgtap with schema extensions;
 
-select plan(23);
+select plan(25);
 
 -- Create test users
 insert into auth.users (id, email) values
@@ -13,7 +13,7 @@ insert into auth.users (id, email) values
   ('c0000000-0000-0000-0000-000000000001', 'test_new_user@test.local');
 
 insert into public.profiles (id, username, birth_date, state, track, role) values
-  ('a0000000-0000-0000-0000-000000000001', 'test_artist_a', '2012-01-01', 'CA', 'beginner', 'artist'),
+  ('a0000000-0000-0000-0000-000000000001', 'test_artist_a', '2014-01-01', 'CA', 'beginner', 'artist'),
   ('b0000000-0000-0000-0000-000000000001', 'test_artist_b', '2011-06-15', 'NY', 'advanced', 'artist'),
   ('ad000000-0000-0000-0000-000000000001', 'test_admin',    '1990-03-03', 'CA', 'advanced', 'admin');
 
@@ -54,6 +54,20 @@ select throws_ok(
 );
 select col_default_is('public', 'profiles', 'role', 'artist'::public.user_role, 'role defaults to artist');
 select col_default_is('public', 'profiles', 'track', 'beginner'::public.track, 'track defaults to beginner');
+
+select is(
+  (select guardian_consent from public.profiles
+   where id = 'a0000000-0000-0000-0000-000000000001'),
+  'pending'::text,
+  'user under 13 requires guardian consent'
+);
+
+select is(
+  (select guardian_consent from public.profiles
+   where id = 'ad000000-0000-0000-0000-000000000001'),
+  'not_required'::text,
+  'user older than 13 does not require guardian consent'
+);
 
 -- RLS as artist A
 set local role authenticated;

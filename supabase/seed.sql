@@ -2,6 +2,7 @@
 --
 --   artist1@example.com  -> artist, beginner
 --   artist2@example.com  -> artist, advanced
+--   artist3@example.com  -> artist, beginner
 --   admin@example.com    -> admin
 
 -- Auth users
@@ -18,6 +19,7 @@ select
 from (values
   ('11111111-1111-1111-1111-111111111111'::uuid, 'artist1@example.com'),
   ('22222222-2222-2222-2222-222222222222'::uuid, 'artist2@example.com'),
+  ('33333333-3333-3333-3333-333333333333'::uuid, 'artist3@example.com'),
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa'::uuid, 'admin@example.com')
 ) as u(id, email);
 
@@ -35,4 +37,6 @@ where u.email like '%@example.com';
 insert into public.profiles (id, username, birth_date, state, track, role) values
   ('11111111-1111-1111-1111-111111111111', 'sunny_sketches', '2012-04-15', 'CA', 'beginner', 'artist'),
   ('22222222-2222-2222-2222-222222222222', 'inkwell_ivy',    '2009-09-02', 'NY', 'advanced', 'artist'),
+  ('33333333-3333-3333-3333-333333333333', 'bright_brooks', '2015-07-18', 'NY', 'beginner','artist'),
   ('aaaaaaaa-aaaa-aaaa-aaaa-aaaaaaaaaaaa', 'createnow_staff','1995-01-20', 'CA', 'advanced', 'admin');
+

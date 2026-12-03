@@ -25,14 +25,14 @@ export type Database = {
           Tables: {
             "profiles": {
                   Row: {
-                    "birth_date": string,"created_at": string,"id": string,"role": Database["public"]['Enums']["user_role"],"state": string,"track": Database["public"]['Enums']["track"],"username": string
+                    "birth_date": string,"created_at": string,"guardian_consent": string,"id": string,"role": Database["public"]['Enums']["user_role"],"state": string,"track": Database["public"]['Enums']["track"],"username": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "birth_date": string,"created_at"?: string,"id": string,"role"?: Database["public"]['Enums']["user_role"],"state": string,"track"?: Database["public"]['Enums']["track"],"username": string
+                    "birth_date": string,"created_at"?: string,"guardian_consent"?: string,"id": string,"role"?: Database["public"]['Enums']["user_role"],"state": string,"track"?: Database["public"]['Enums']["track"],"username": string
                   }
                   Update: {
-                    "birth_date"?: string,"created_at"?: string,"id"?: string,"role"?: Database["public"]['Enums']["user_role"],"state"?: string,"track"?: Database["public"]['Enums']["track"],"username"?: string
+                    "birth_date"?: string,"created_at"?: string,"guardian_consent"?: string,"id"?: string,"role"?: Database["public"]['Enums']["user_role"],"state"?: string,"track"?: Database["public"]['Enums']["track"],"username"?: string
                   }
                   Relationships: [
                     

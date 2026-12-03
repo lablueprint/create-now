@@ -12,6 +12,6 @@
     "db:types": "supabase gen types typescript --local > mobile/src/types/database.types.ts"
   },
   "devDependencies": {
-    "supabase": "3.1.0"
+    "supabase": "^3.5.0"
   }
 }
