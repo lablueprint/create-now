@@ -37,7 +37,29 @@ export type Database = {
                   Relationships: [
                     
                   ]
+                },
+              "activities": {
+                Row: {
+                  "created_at": string
+                  "day": string
+                  "kind": Database["public"]["Enums"]["activity_kind"]
+                  "user_id": string
                 }
+                Insert: {
+                  "created_at"?: string
+                  "day": string
+                  "kind": Database["public"]["Enums"]["activity_kind"]
+                  "user_id": string
+                }
+                Update: {
+                  "created_at"?: string
+                  "day"?: string
+                  "kind"?: Database["public"]["Enums"]["activity_kind"]
+                  "user_id"?: string
+                }
+                Relationships: []
+                ComputedFields: never
+              } 
           }
           Views: {
             [_ in never]: never
