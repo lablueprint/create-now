@@ -12,16 +12,22 @@ beforeEach(async () => {
 
 describe('activityService.getMyActivity', () => {
   it("returns the signed-in user's own activity", async () => {
-    const user = await signInAs('artist1@email.com')
+    const user = await signInAs('artist1@example.com')
     await expect(activityService.getMyActivity()).resolves.toEqual([
       {
-        user_id: ARTIST_1, kind: 'login', day: '2023-01-01', created_at: expect.any(String),
-        }
+        user_id: ARTIST_1, kind: 'upload', day: '2024-06-01', created_at: expect.any(String)
+      },
+      {
+        user_id: ARTIST_1, kind: 'daily_prompt', day: '2024-06-02', created_at: expect.any(String)
+      }
     ])
     })
     
-  it("returns an empty array for another artist's activity (RLS)", async () => {
-    await signInAs('artist2@email.com')
-    await expect(activityService.getMyActivity()).resolves.toEqual([])
-  })
+    it("returns the signed-in user's own activity", async () => {
+      const user = await signInAs('artist2@example.com')
+      await expect(activityService.getMyActivity()).resolves.toEqual([
+        {
+          user_id: ARTIST_2, kind: 'upload', day: '2024-06-01', created_at: expect.any(String)}
+      ])
+      })
 })
