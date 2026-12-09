@@ -7,7 +7,7 @@ create table public.activities (
 );
 
 -- Grants
-grant select on public.activities to authenticated;
+grant select, update, delete on public.activities to authenticated;
 grant all on public.activities to service_role;
 
 -- Row Level Security
@@ -24,9 +24,7 @@ create policy "Admins can see all activity"
   using ((select public.is_admin()));
 
 create policy "Table can only be written by service code"
-    on public.activities for insert, update, delete
-    to authenticated
-    using (false);
-
-
-
+  on public.activities for all
+  to authenticated
+  using (false)
+  with check (false);
